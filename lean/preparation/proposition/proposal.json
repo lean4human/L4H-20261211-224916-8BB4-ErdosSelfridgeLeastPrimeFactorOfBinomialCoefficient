@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every pair of positive integers $n$ and $k$ with $n>k^2$ and $n\\ne 62$, the least prime factor of $\\binom{n}{k}$ satisfies",
+      "id": "indices-and-hypotheses",
+      "lean_fragment": "∀ (n k : ℕ), 0 < k → k ^ 2 < n → n ≠ 62 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $m>1$, write $p(m)$ for its least prime factor. The hypotheses imply $1\\le k<n$, so $\\binom{n}{k}>1$ and $p\\!\\left(\\binom{n}{k}\\right)$ is defined. The ratio $n/k$ is taken in the rational numbers.",
+      "id": "least-prime-factor",
+      "lean_fragment": "k * Nat.minFac (Nat.choose n k) ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p\\!\\left(\\binom{n}{k}\\right)\\le \\frac{n}{k}\\,?$$",
+      "id": "rational-upper-bound",
+      "lean_fragment": "k * Nat.minFac (Nat.choose n k) ≤ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6f95b0fe454d999a98513c889fc29db85488e9cd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the same universal claim using the natural-number binomial coefficient and least prime factor. It clears the positive denominator, preserving the inclusive upper bound.",
+      "credit": "Paul Erdős credits John L. Selfridge and himself with the conjecture on printed page 357 of his 1985 article. The next page records their modified bound and explains eventual validity for each fixed lower index.",
+      "motivation": "The conjecture asks how small a prime divisor a binomial coefficient must have when the upper index exceeds the square of its positive lower index. The proposed bound is the ratio of the two indices, with the upper index sixty-two excluded.",
+      "statement": "Is it true that for every pair of positive integers $n$ and $k$ with $n>k^2$ and $n\\ne 62$, the least prime factor of $\\binom{n}{k}$ satisfies\n\n$$p\\!\\left(\\binom{n}{k}\\right)\\le \\frac{n}{k}\\,?$$",
+      "title": "Erdős and Selfridge’s conjecture on the least prime factor of a binomial coefficient"
+    },
+    "zh": {
+      "contribution": "Lean 用自然数上的二项式系数与最小素因子表达同一个全称猜想。由于下标为正，可以乘去分母并保留允许等号的上界。",
+      "credit": "Paul Erdős 在 1985 年论文印刷第 357 页将猜想归于 John L. Selfridge 与他本人。次页记载了二人所得的修改版，并说明固定下标时原上界最终成立。",
+      "motivation": "当二项式系数的上标大于正下标的平方时，猜想用上下标之比控制最小素因子的大小，并按原文排除上标六十二。",
+      "statement": "对所有满足 $n>k^2$ 且 $n\\ne 62$ 的正整数 $n$ 和 $k$，二项式系数 $\\binom{n}{k}$ 的最小素因子是否都满足\n\n$$p\\!\\left(\\binom{n}{k}\\right)\\le \\frac{n}{k}\\,?$$",
+      "title": "Erdős 与 Selfridge 关于二项式系数最小素因子的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224916-8BB4-ErdosSelfridgeLeastPrimeFactorOfBinomialCoefficient",
+  "review_scope": {
+    "boundary_cases": "At the square threshold equality of the upper index and the squared lower index is excluded. The exclusion of upper index sixty-two is uniform in the lower index. At upper index fourteen and lower index two, the least prime factor is seven and the bound is attained.",
+    "correspondence": {
+      "conclusion": "The least prime factor is at most the rational ratio of the upper index to the lower index. Multiplication by the positive lower index gives the Lean inequality and preserves equality.",
+      "correspondence": "The ordered conditions in the target are universal natural-number indices, a positive lower index, a strict square threshold, and exclusion of the upper index sixty-two. The conclusion is the original bound expressed as a product inequality.",
+      "definitions": "Printed page 353 defines the lowercase function as the least prime factor. The Lean target applies Nat.minFac to Nat.choose n k, which is greater than one in the specified domain.",
+      "hypotheses": "The frozen manuscript quantifies over two positive integers. In Lean the explicit positivity of the lower index and the strict square threshold together force the upper index to be positive. The exception applies to the upper index alone.",
+      "reviewer": "site-review-90-9kvXoPzjb996wm7woxsht0vfB85RPD29UvuzA17E",
+      "scope": "The target covers Equation Fifteen for all admissible pairs. Page 358 reports a modified result and eventual validity for each fixed lower index. These address restricted forms of the question.",
+      "source_statement": "On printed page 357 Paul Erdős attributes Equation Fifteen to John L. Selfridge and himself. The preceding line specifies the strict square threshold and the exceptional upper index."
+    },
+    "dependencies": "The frozen target imports Mathlib for the natural-number binomial coefficient, least prime factor, and arithmetic. The correspondence uses the positivity of the denominator and the elementary fact that an interior binomial coefficient exceeds one.",
+    "domains": "Positivity of the lower index implies that its square is at least as large as the lower index. The strict threshold therefore puts the lower index strictly between zero and the upper index, so the binomial coefficient exceeds one.",
+    "nonvacuity": "Upper index two and lower index one satisfy all the hypotheses. For every positive lower index, adding one to its square also gives an admissible upper index because sixty-one is not a square.",
+    "preparer": "site-publication-6f95b0fe454d999a98513c889fc29db85488e9cd",
+    "reviewer": "site-review-90-9kvXoPzjb996wm7woxsht0vfB85RPD29UvuzA17E",
+    "source_sha256": "60c5d256c2a1ea946b6b39a2945cfbac45bef3eafcfccf41d24dca7b22b1af7a",
+    "target_digest": "cdb5dd4d42e83ea692e856a1120bcc3b2e6dbbc94ba8733a841b96a84eacc2d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "John L. Selfridge"
+    ],
+    "locator": "Equation Fifteen at the bottom of printed page 357 of the 1985 journal article.",
+    "path": "README.md",
+    "prior_credit": "Erdős attributes the conjecture to Selfridge and himself. On printed page 358, Erdős reports their modified result and argues for eventual validity of the original bound for each fixed lower index.",
+    "revision": "6f95b0fe454d999a98513c889fc29db85488e9cd",
+    "sha256": "60c5d256c2a1ea946b6b39a2945cfbac45bef3eafcfccf41d24dca7b22b1af7a"
+  },
+  "source_digest": "60c5d256c2a1ea946b6b39a2945cfbac45bef3eafcfccf41d24dca7b22b1af7a",
+  "sources": {
+    "README.md": {
+      "sha256": "60c5d256c2a1ea946b6b39a2945cfbac45bef3eafcfccf41d24dca7b22b1af7a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The Erdős–Selfridge conjecture from equation (15) on printed page 357. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 0 < k → k ^ 2 < n → n ≠ 62 →\n    k * Nat.minFac (Nat.choose n k) ≤ n\n",
+    "state": "preparing",
+    "target_digest": "cdb5dd4d42e83ea692e856a1120bcc3b2e6dbbc94ba8733a841b96a84eacc2d6"
+  },
+  "target_id": "proposition"
+}
