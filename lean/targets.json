@@ -24,6 +24,30 @@
           "value": "这个猜想给出二项式系数最小素因子与上下标之比的比较，涵盖上标大于下标平方的范围，并保留 Erdős 与 Selfridge 指定的例外。"
         }
       },
+      "review": {
+        "boundary_cases": "At the square threshold equality of the upper index and the squared lower index is excluded. The exclusion of upper index sixty-two is uniform in the lower index. At upper index fourteen and lower index two, the least prime factor is seven and the bound is attained.",
+        "correspondence": {
+          "conclusion": "The least prime factor is at most the rational ratio of the upper index to the lower index. Multiplication by the positive lower index gives the Lean inequality and preserves equality.",
+          "correspondence": "The ordered conditions in the target are universal natural-number indices, a positive lower index, a strict square threshold, and exclusion of the upper index sixty-two. The conclusion is the original bound expressed as a product inequality.",
+          "definitions": "Printed page 353 defines the lowercase function as the least prime factor. The Lean target applies Nat.minFac to Nat.choose n k, which is greater than one in the specified domain.",
+          "hypotheses": "The frozen manuscript quantifies over two positive integers. In Lean the explicit positivity of the lower index and the strict square threshold together force the upper index to be positive. The exception applies to the upper index alone.",
+          "reviewer": "site-review-90-9kvXoPzjb996wm7woxsht0vfB85RPD29UvuzA17E",
+          "scope": "The target covers Equation Fifteen for all admissible pairs. Page 358 reports a modified result and eventual validity for each fixed lower index. These address restricted forms of the question.",
+          "source_statement": "On printed page 357 Paul Erdős attributes Equation Fifteen to John L. Selfridge and himself. The preceding line specifies the strict square threshold and the exceptional upper index."
+        },
+        "dependencies": "The frozen target imports Mathlib for the natural-number binomial coefficient, least prime factor, and arithmetic. The correspondence uses the positivity of the denominator and the elementary fact that an interior binomial coefficient exceeds one.",
+        "domains": "Positivity of the lower index implies that its square is at least as large as the lower index. The strict threshold therefore puts the lower index strictly between zero and the upper index, so the binomial coefficient exceeds one.",
+        "evidence": {
+          "audit_sha256": "81d71a9c56e44f19de007e39ce5cb2a5b2b5f6be5c8a39856219df03abc508c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e96f3ee65d7660bad5fa974dc49faae14a5d084c3e748a87a82ffe9295a6d01b"
+        },
+        "nonvacuity": "Upper index two and lower index one satisfy all the hypotheses. For every positive lower index, adding one to its square also gives an admissible upper index because sixty-one is not a square.",
+        "preparer": "site-publication-6f95b0fe454d999a98513c889fc29db85488e9cd",
+        "reviewer": "site-review-90-9kvXoPzjb996wm7woxsht0vfB85RPD29UvuzA17E",
+        "source_sha256": "60c5d256c2a1ea946b6b39a2945cfbac45bef3eafcfccf41d24dca7b22b1af7a",
+        "target_digest": "cdb5dd4d42e83ea692e856a1120bcc3b2e6dbbc94ba8733a841b96a84eacc2d6"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "6f95b0fe454d999a98513c889fc29db85488e9cd",
         "sha256": "60c5d256c2a1ea946b6b39a2945cfbac45bef3eafcfccf41d24dca7b22b1af7a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cdb5dd4d42e83ea692e856a1120bcc3b2e6dbbc94ba8733a841b96a84eacc2d6"
     }
   }
