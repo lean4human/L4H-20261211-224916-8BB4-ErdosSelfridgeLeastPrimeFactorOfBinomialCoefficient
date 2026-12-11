@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224916-8BB4-ErdosSelfridgeLeastPrimeFactorOfBinomialCoefficient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every pair of positive integers $n$ and $k$ with $n>k^2$ and $n\\ne 62$, the least prime factor of $\\binom{n}{k}$ satisfies\n\n$$p\\!\\left(\\binom{n}{k}\\right)\\le \\frac{n}{k}\\,?$$",
+          "title": "Erdős and Selfridge’s conjecture on the least prime factor of a binomial coefficient",
+          "value": "The conjecture compares the least prime factor of binomial coefficients with the ratio of the upper and lower indices throughout the range above the square of the lower index, with the exception specified by Erdős and Selfridge."
+        },
+        "zh": {
+          "statement": "对所有满足 $n>k^2$ 且 $n\\ne 62$ 的正整数 $n$ 和 $k$，二项式系数 $\\binom{n}{k}$ 的最小素因子是否都满足\n\n$$p\\!\\left(\\binom{n}{k}\\right)\\le \\frac{n}{k}\\,?$$",
+          "title": "Erdős 与 Selfridge 关于二项式系数最小素因子的猜想",
+          "value": "这个猜想给出二项式系数最小素因子与上下标之比的比较，涵盖上标大于下标平方的范围，并保留 Erdős 与 Selfridge 指定的例外。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "John L. Selfridge"
+        ],
+        "locator": "Equation Fifteen at the bottom of printed page 357 of the 1985 journal article.",
+        "path": "README.md",
+        "prior_credit": "Erdős attributes the conjecture to Selfridge and himself. On printed page 358, Erdős reports their modified result and argues for eventual validity of the original bound for each fixed lower index.",
+        "revision": "6f95b0fe454d999a98513c889fc29db85488e9cd",
+        "sha256": "60c5d256c2a1ea946b6b39a2945cfbac45bef3eafcfccf41d24dca7b22b1af7a"
+      },
+      "state": "preparing",
+      "target_digest": "cdb5dd4d42e83ea692e856a1120bcc3b2e6dbbc94ba8733a841b96a84eacc2d6"
+    }
+  }
 }
