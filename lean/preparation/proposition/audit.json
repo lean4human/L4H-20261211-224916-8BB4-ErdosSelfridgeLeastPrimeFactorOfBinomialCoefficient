@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower index zero and the square threshold equality are excluded. The paper excludes every pair with upper index sixty-two, and Lean excludes exactly that upper index.",
+      "clause": "indices-and-hypotheses",
+      "conclusion": "Whenever these conditions hold, the asserted result is the bound for that same pair of indices, expressed with its positive denominator cleared.",
+      "definitions": "The first index is the binomial upper index and the second is the lower index. The square in the threshold is the square of the lower index.",
+      "dependencies": "The domain comparison uses the order and square of natural numbers. The square of any positive natural number is at least that number.",
+      "hypotheses": "The explicit Lean condition zero less than the lower index supplies its positivity. Its square being strictly less than the upper index supplies positivity of the upper index and reproduces the strict threshold from the paper.",
+      "nonvacuity": "Upper index two and lower index one are admissible and the corresponding binomial coefficient is two, so the domain includes a concrete instance.",
+      "quantifiers": "The manuscript asks about every pair of positive integers. Lean universally binds both natural-number indices before testing the hypotheses. There is no fixed lower index.",
+      "scope_and_credit": "The sentence immediately before Equation Fifteen on printed page 357 gives the threshold and exception and explicitly credits Selfridge and Erdős with the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A lower index of zero or a lower index equal to the upper index would give a coefficient of one. Both are excluded by the hypotheses, so the totalization of Nat.minFac at one is irrelevant.",
+      "clause": "least-prime-factor",
+      "conclusion": "The product inequality bounds the least prime factor of the coefficient itself. The paper also defines a largest prime factor under a separate uppercase symbol.",
+      "definitions": "The lowercase function on printed page 353 denotes the least prime factor. On input greater than one, Nat.minFac gives that prime, and Nat.choose takes the upper index followed by the lower index.",
+      "dependencies": "The Mathlib definitions used by the frozen target are Nat.choose and Nat.minFac. The domain argument uses the ordinary counting interpretation of an interior binomial coefficient.",
+      "hypotheses": "A positive lower index and the strict square threshold force the lower index to be strictly below the upper index. This places the binomial coefficient in the domain of the least prime factor.",
+      "nonvacuity": "Fix a set of one fewer elements than the lower index. At least two elements remain available to extend it, giving at least two subsets of the requested size. The binomial coefficient is therefore greater than one throughout the admissible domain.",
+      "quantifiers": "The expression for the least prime factor refers to the binomial coefficient for each admissible pair of indices in the universal proposition.",
+      "scope_and_credit": "Erdős supplies the least-prime-factor notation on printed page 353. The quantity bounded in the joint conjecture is the application of that notation on printed page 357.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted. For upper index fourteen and lower index two, the coefficient is ninety-one and its least prime factor is seven, which gives equality.",
+      "clause": "rational-upper-bound",
+      "conclusion": "The original relation is less than or equal to. After multiplication, the lower index times the least prime factor is less than or equal to the upper index, in the same direction.",
+      "definitions": "The numerator is the upper index, the denominator is the positive lower index, and the left hand side is the least prime factor of the binomial coefficient for the same indices.",
+      "dependencies": "Order preservation under multiplication by a positive rational and the order embedding of natural numbers establish equivalence to the comparison in the frozen Lean proposition.",
+      "hypotheses": "The lower index is positive, so multiplying a rational inequality by it preserves the relation and yields a comparison of natural numbers.",
+      "nonvacuity": "The preceding equality occurs at an admissible pair with upper index fourteen exceeding the square of two and differing from sixty-two.",
+      "quantifiers": "The upper bound is asserted for every pair that passes all three Lean hypotheses. A threshold varying with a fixed lower index would only describe the partial result reported later.",
+      "scope_and_credit": "The inequality is Equation Fifteen from the joint Erdős and Selfridge conjecture as published by Erdős. The next page records partial results for a modified expression and for each fixed lower index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e96f3ee65d7660bad5fa974dc49faae14a5d084c3e748a87a82ffe9295a6d01b",
+  "repository": "lean4human/L4H-20261211-224916-8BB4-ErdosSelfridgeLeastPrimeFactorOfBinomialCoefficient",
+  "reviewer_operation": "site-review-90-9kvXoPzjb996wm7woxsht0vfB85RPD29UvuzA17E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The naming sentence and Equation Fifteen at the bottom of printed page 357 together specify the entire conjecture. Printed page 353 defines its least prime factor. The three clauses cover both indices and every hypothesis, the domain of the binomial coefficient and least prime factor, and the inclusive rational upper bound. Clearing the positive denominator preserves the statement. The modified result, eventual result and separate questions on page 358 have their own scopes.",
+  "source_digest": "60c5d256c2a1ea946b6b39a2945cfbac45bef3eafcfccf41d24dca7b22b1af7a",
+  "target_id": "proposition"
+}
